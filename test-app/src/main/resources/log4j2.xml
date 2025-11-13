@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="INFO" packages="org.example">
+
+    <Appenders>
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d{HH:mm:ss.SSS} %-5level %logger{36} - %msg%n"/>
+        </Console>
+
+        <KafkaAppender name="Kafka"
+                       bootstrapServers="localhost:9092"
+                       topic="app-logs"
+                       syncSend="false"
+                       acks="1"
+                       retries="2">
+            <PatternLayout pattern="%d{ISO8601} %-5p [%t] %c - %m%n"/>
+        </KafkaAppender>
+    </Appenders>
+
+    <Loggers>
+        <Root level="info">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="Kafka"/>
+        </Root>
+    </Loggers>
+</Configuration>
